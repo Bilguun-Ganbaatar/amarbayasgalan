@@ -1,0 +1,1 @@
+export { AmarbayasgalantPage } from "./AmarbayasgalantPage";

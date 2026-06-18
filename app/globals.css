@@ -1,0 +1,26 @@
+:root {
+  --amar-bg-light: #fff8ea;
+  --amar-bg-dark: #0f0b08;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(226, 168, 67, 0.35);
+}

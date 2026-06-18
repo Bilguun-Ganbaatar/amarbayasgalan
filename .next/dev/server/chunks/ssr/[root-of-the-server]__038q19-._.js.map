@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///Users/bilguunganbaatar/Downloads/amarbayasgalant/app/providers.tsx"],"sourcesContent":["\"use client\";\n\nimport { MantineProvider, createTheme } from \"@mantine/core\";\nimport type { ReactNode } from \"react\";\n\nconst theme = createTheme({\n  primaryColor: \"orange\",\n  defaultRadius: \"md\",\n  headings: {\n    fontWeight: \"800\",\n  },\n});\n\nexport function Providers({ children }: { children: ReactNode }) {\n  return (\n    <MantineProvider theme={theme} defaultColorScheme=\"auto\">\n      {children}\n    </MantineProvider>\n  );\n}\n"],"names":["theme","primaryColor","defaultRadius","headings","fontWeight","Providers","children","defaultColorScheme"],"mappings":";;;;;AAEA;AAAA;AAFA;;;AAKA,MAAMA,QAAQ,IAAA,yPAAW,EAAC;IACxBC,cAAc;IACdC,eAAe;IACfC,UAAU;QACRC,YAAY;IACd;AACF;AAEO,SAASC,UAAU,EAAEC,QAAQ,EAA2B;IAC7D,qBACE,8QAAC,0OAAe;QAACN,OAAOA;QAAOO,oBAAmB;kBAC/CD;;;;;;AAGP"}}]
+}

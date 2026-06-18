@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/Downloads/amarbayasgalant/app/globals.css"],"sourcesContent":[":root {\n  --amar-bg-light: #fff8ea;\n  --amar-bg-dark: #0f0b08;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  margin: 0;\n  min-height: 100vh;\n  font-family: Arial, Helvetica, sans-serif;\n}\n\na {\n  text-decoration: none;\n}\n\n::selection {\n  background: rgba(226, 168, 67, 0.35);\n}\n"],"names":[],"mappings":"AAAA;;;;;AAKA;;;;AAIA;;;;AAIA;;;;;;AAMA;;;;AAIA"}}]
+}

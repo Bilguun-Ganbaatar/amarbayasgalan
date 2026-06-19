@@ -389,7 +389,7 @@ export const content: Record<Language, SiteContent> = {
       title: "Аяллаа төлөвлөж, мэдээллээ баталгаажуулаарай",
       description:
         "Хурал ном, тусгай арга хэмжээ, очих цаг, зураг авах зөвшөөрөл зэрэг мэдээллийг очихоосоо өмнө албан ёсны сувгаар лавлахыг зөвлөж байна.",
-      facebookButton: "Facebook нээх",
+      facebookButton: "Facebook",
       phoneButton: "99085577",
       items: [
         {
@@ -645,7 +645,7 @@ export const content: Record<Language, SiteContent> = {
       title: "Plan your trip and confirm details before visiting",
       description:
         "Before traveling, confirm ceremony schedules, special events, visiting hours, and photography permissions through official channels.",
-      facebookButton: "Open Facebook",
+      facebookButton: "Facebook",
       phoneButton: "99085577",
       items: [
         {

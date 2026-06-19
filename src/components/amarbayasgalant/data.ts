@@ -65,6 +65,16 @@ export type ContactItem = {
   text: string;
 };
 
+export type DonateProject = {
+  title: string;
+  desc: string;
+};
+
+export type DonateOtherWay = {
+  title: string;
+  text: string;
+};
+
 export type SiteContent = {
   languageLabel: string;
   siteName: string;
@@ -115,6 +125,24 @@ export type SiteContent = {
     infoItems: InfoItem[];
     faqItems: FaqItem[];
   };
+  donate: {
+    badge: string;
+    title: string;
+    description: string;
+    noteTitle: string;
+    note: string;
+    makeDonationTitle: string;
+    amountLabel: string;
+    amounts: string[];
+    mainButton: string;
+    projectBadge: string;
+    projectTitle: string;
+    projectDescription: string;
+    projects: DonateProject[];
+    otherWaysTitle: string;
+    otherWaysDescription: string;
+    otherWays: DonateOtherWay[];
+  };
   contact: {
     badge: string;
     title: string;
@@ -142,6 +170,7 @@ export const content: Record<Language, SiteContent> = {
       { label: "Зочлох", id: "visit" },
       { label: "Зураг", id: "gallery" },
       { label: "Мэдээлэл", id: "info" },
+      { label: "Хандив", id: "donate" },
       { label: "Холбоо", id: "contact" },
     ],
     hero: {
@@ -301,6 +330,60 @@ export const content: Record<Language, SiteContent> = {
         },
       ],
     },
+    donate: {
+      badge: "Хандив",
+      title: "Амарбаясгалант хийдийн өвийг хамтдаа хамгаалъя",
+      description:
+        "Таны өргөсөн хандив хийдийн орчин, сэргээн засварлалт, өдөр тутмын үйл ажиллагаа, зочдын тав тух, соёлын өвийг хадгалах ажилд дэмжлэг болно.",
+      noteTitle: "Хандив бол сэтгэлийн өглөг",
+      note: "Бага, их гэж ялгалгүй аливаа өглөг нь буян, өв соёлоо үргэлжлүүлэх нэгэн хэлбэр юм. Хандивын мэдээллийг очихоосоо өмнө албан ёсны сувгаар лавлана уу.",
+      makeDonationTitle: "Хандив өргөх",
+      amountLabel: "Санал болгох дүн",
+      amounts: [
+        "₮20,000",
+        "₮50,000",
+        "₮100,000",
+        "₮250,000",
+        "₮500,000",
+        "Бусад",
+      ],
+      mainButton: "Хандивын мэдээлэл лавлах",
+      projectBadge: "Төсөл дэмжих",
+      projectTitle: "Таны хандив дараах ажилд зориулагдана",
+      projectDescription:
+        "Хандивын хэсгийг зөвхөн мөнгө авах талбар биш, хийдийн хэрэгцээ, зорилгыг ойлгуулах storytelling хэсэг болгож хийвэл илүү итгэл төрүүлнэ.",
+      projects: [
+        {
+          title: "Сэргээн засварлалт",
+          desc: "Сүм дуган, хашаа, уламжлалт хийц, модон эдлэл болон орчны хадгалалт хамгаалалтад дэмжлэг үзүүлэх.",
+        },
+        {
+          title: "Хийдийн өдөр тутмын үйл ажиллагаа",
+          desc: "Цэвэрлэгээ, гэрэлтүүлэг, халаалт, хамгаалалт болон зочин хүлээн авах үндсэн зардлуудад нэмэр болох.",
+        },
+        {
+          title: "Зочин, мөргөлчдийн орчин",
+          desc: "Аялагч, мөргөлчдөд зориулсан мэдээлэл, тэмдэглэгээ, тайлбар самбар, амрах орчныг сайжруулах.",
+        },
+      ],
+      otherWaysTitle: "Өөрөөр дэмжих боломж",
+      otherWaysDescription:
+        "Санхүүгийн хандив өгөхөөс гадна цаг зав, эд материал, сайн дурын тусламжаар хийдийн үйл ажиллагааг дэмжиж болно.",
+      otherWays: [
+        {
+          title: "Сайн дурын тусламж",
+          text: "Цэвэрлэгээ, орчны тохижилт, арга хэмжээний үеийн зохион байгуулалтад туслах.",
+        },
+        {
+          title: "Эд материалын дэмжлэг",
+          text: "Шаардлагатай үед хүнс, цэвэрлэгээний хэрэгсэл, тохижилтын материал зэргээр дэмжих.",
+        },
+        {
+          title: "Мэдээлэл түгээх",
+          text: "Хийдийн түүх, соёлын үнэ цэнийг олон нийтэд зөвөөр түгээхэд хувь нэмэр оруулах.",
+        },
+      ],
+    },
     contact: {
       badge: "Холбоо барих",
       title: "Аяллаа төлөвлөж, мэдээллээ баталгаажуулаарай",
@@ -343,6 +426,7 @@ export const content: Record<Language, SiteContent> = {
       { label: "Visit", id: "visit" },
       { label: "Gallery", id: "gallery" },
       { label: "Info", id: "info" },
+      { label: "Donate", id: "donate" },
       { label: "Contact", id: "contact" },
     ],
     hero: {
@@ -499,6 +583,60 @@ export const content: Record<Language, SiteContent> = {
         {
           q: "What should appear first on the website?",
           a: "History, visitor guidance, photos, map directions, and contact information should be visible early and clearly.",
+        },
+      ],
+    },
+    donate: {
+      badge: "Donate",
+      title: "Help preserve the heritage of Amarbayasgalant Monastery",
+      description:
+        "Your offering supports the monastery’s environment, restoration needs, daily operations, visitor care, and the continued preservation of this cultural heritage site.",
+      noteTitle: "Giving as an act of respect",
+      note: "Every contribution, large or small, helps sustain a sacred place and its living heritage. Please confirm donation details through official channels before making a contribution.",
+      makeDonationTitle: "Make a donation",
+      amountLabel: "Suggested amounts",
+      amounts: [
+        "₮20,000",
+        "₮50,000",
+        "₮100,000",
+        "₮250,000",
+        "₮500,000",
+        "Other",
+      ],
+      mainButton: "Ask for donation details",
+      projectBadge: "Support a project",
+      projectTitle: "Your donation can support these needs",
+      projectDescription:
+        "The donation section should not only collect money; it should explain the monastery’s needs and build trust through clear storytelling.",
+      projects: [
+        {
+          title: "Restoration and preservation",
+          desc: "Support the care of temples, walls, traditional details, wooden structures, and the surrounding heritage environment.",
+        },
+        {
+          title: "Daily monastery operations",
+          desc: "Help with cleaning, lighting, heating, protection, and the basic costs of receiving visitors respectfully.",
+        },
+        {
+          title: "Visitor and pilgrim experience",
+          desc: "Improve signage, information boards, resting areas, and guidance for travelers and worshippers.",
+        },
+      ],
+      otherWaysTitle: "Other ways to give",
+      otherWaysDescription:
+        "Beyond financial offerings, visitors can support the monastery through time, materials, volunteer help, and respectful awareness.",
+      otherWays: [
+        {
+          title: "Volunteer help",
+          text: "Assist with cleaning, site care, or event organization when support is needed.",
+        },
+        {
+          title: "Material support",
+          text: "Offer food, cleaning supplies, maintenance materials, or other useful items when appropriate.",
+        },
+        {
+          title: "Share the heritage",
+          text: "Help spread accurate and respectful information about the monastery’s history and cultural value.",
         },
       ],
     },

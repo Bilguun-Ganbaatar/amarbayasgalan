@@ -12,6 +12,7 @@ import { HistorySection } from "./HistorySection";
 import { InfoFaqSection } from "./InfoFaqSection";
 import { VisitSection } from "./VisitSection";
 import { content, type Language } from "./data";
+import { DonateSection } from "./DonateSection";
 
 export type AmarPalette = {
   bg: string;
@@ -32,8 +33,8 @@ export const scrollToSection = (id: string) => {
 };
 
 export function AmarbayasgalantPage() {
-  const [language, setLanguage] = useState<Language>("mn");
-  const t = content[language];
+  const [lang, setLang] = useState<Language>("mn");
+  const t = content[lang];
 
   const colorScheme = useComputedColorScheme("light", {
     getInitialValueInEffect: true,
@@ -63,11 +64,11 @@ export function AmarbayasgalantPage() {
       }}
     >
       <Header
-        palette={palette}
-        isDark={isDark}
-        language={language}
-        setLanguage={setLanguage}
         t={t}
+        lang={lang}
+        setLang={setLang}
+        isDark={isDark}
+        palette={palette}
       />
       <Hero t={t} />
       <FactStrip palette={palette} stats={t.quickStats} />
@@ -75,6 +76,7 @@ export function AmarbayasgalantPage() {
       <VisitSection palette={palette} t={t} />
       <GallerySection palette={palette} t={t} />
       <InfoFaqSection palette={palette} t={t} />
+      <DonateSection donate={t.donate} isDark={isDark} palette={palette} />
       <ContactSection t={t} />
       <Footer isDark={isDark} palette={palette} t={t} />
     </Box>

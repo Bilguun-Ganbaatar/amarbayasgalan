@@ -70,7 +70,7 @@ export function AmarbayasgalantPage() {
         isDark={isDark}
         palette={palette}
       />
-      <Hero t={t} />
+      <Hero hero={t.hero} facts={t.facts} isDark={isDark} />{" "}
       <FactStrip palette={palette} stats={t.quickStats} />
       <HistorySection palette={palette} t={t} />
       <VisitSection palette={palette} t={t} />

@@ -36,7 +36,7 @@ type HeaderProps = {
 };
 
 export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
-  const [opened, { open, close }] = useDisclosure(false);
+  const [opened, { close, toggle }] = useDisclosure(false);
   const { setColorScheme } = useMantineColorScheme();
 
   const handleScroll = (id: string) => {
@@ -68,7 +68,6 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
       >
         <Container fluid px={{ base: "md", md: 28 }}>
           <Group h={76} justify="space-between" wrap="nowrap" gap="sm">
-            {/* Logo */}
             <Group
               gap="sm"
               wrap="nowrap"
@@ -114,6 +113,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
                 >
                   {t.siteName}
                 </Text>
+
                 <Text
                   fz={12}
                   c={palette.muted}
@@ -124,7 +124,6 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
               </Box>
             </Group>
 
-            {/* Desktop nav */}
             <Box
               component="nav"
               visibleFrom="lg"
@@ -158,7 +157,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
                     cursor: "pointer",
                     whiteSpace: "nowrap",
                     flexShrink: 0,
-                    transition: "background 0.2s ease, color 0.2s ease",
+                    transition: "background 0.2s ease",
                   }}
                   onMouseEnter={(event) => {
                     event.currentTarget.style.background = isDark
@@ -174,7 +173,6 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
               ))}
             </Box>
 
-            {/* Right actions */}
             <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
               <SegmentedControl
                 size="xs"
@@ -221,7 +219,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
                 {t.mapButton}
               </Button>
 
-              <Burger opened={opened} onClick={open} hiddenFrom="lg" />
+              <Burger opened={opened} onClick={toggle} hiddenFrom="lg" />
             </Group>
           </Group>
         </Container>
@@ -233,8 +231,26 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
         position="right"
         title={t.drawerTitle}
         padding="lg"
+        size="100%"
+        styles={{
+          header: {
+            minHeight: 76,
+            borderBottom: `1px solid ${palette.border}`,
+            background: isDark ? "#160f0a" : "#fff8ea",
+          },
+          content: {
+            background: isDark ? "#0f0b08" : "#fff8ea",
+          },
+          title: {
+            fontWeight: 900,
+            color: palette.text,
+          },
+          close: {
+            color: palette.text,
+          },
+        }}
       >
-        <Stack>
+        <Stack pt="md" gap="md">
           <SegmentedControl
             value={lang}
             onChange={(value) => setLang(value as Language)}
@@ -254,10 +270,20 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
               justify="space-between"
               rightSection={<IconChevronRight size={16} />}
               onClick={() => handleScroll(item.id)}
+              fullWidth
+              size="md"
             >
               {item.label}
             </Button>
           ))}
+
+          <Box
+            style={{
+              height: 1,
+              background: palette.border,
+              margin: "8px 0",
+            }}
+          />
 
           <Button
             component="a"
@@ -265,6 +291,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
             target="_blank"
             color="blue"
             leftSection={<IconBrandFacebook size={18} />}
+            fullWidth
           >
             {t.facebookButton}
           </Button>
@@ -275,6 +302,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
             target="_blank"
             color="orange"
             rightSection={<IconArrowUpRight size={16} />}
+            fullWidth
           >
             {t.mapButton}
           </Button>

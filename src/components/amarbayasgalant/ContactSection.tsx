@@ -1,6 +1,19 @@
 "use client";
 
-import { Badge, Box, Button, Container, Divider, Grid, Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import {
+  Badge,
+  Box,
+  Button,
+  Container,
+  Divider,
+  Grid,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  ThemeIcon,
+  Title,
+} from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconBrandFacebook } from "@tabler/icons-react";
 import type { SiteContent } from "./data";
@@ -19,7 +32,8 @@ export function ContactSection({ t }: ContactSectionProps) {
       py={90}
       style={{
         scrollMarginTop: 90,
-        background: "linear-gradient(135deg, rgba(43,26,18,1), rgba(143,47,31,1))",
+        background:
+          "linear-gradient(135deg, rgba(43,26,18,1), rgba(143,47,31,1))",
         color: "white",
       }}
     >
@@ -31,7 +45,7 @@ export function ContactSection({ t }: ContactSectionProps) {
                 {t.contact.badge}
               </Badge>
 
-              <Title order={2} fz={isMobile ? 38 : 58} lh={1}>
+              <Title order={2} fz={isMobile ? 29 : 58} lh={1}>
                 {t.contact.title}
               </Title>
 
@@ -53,7 +67,14 @@ export function ContactSection({ t }: ContactSectionProps) {
                   {t.contact.facebookButton}
                 </Button>
 
-                <Button component="a" href="tel:99085577" size="lg" radius="xl" variant="white" color="dark">
+                <Button
+                  component="a"
+                  href="tel:99085577"
+                  size="lg"
+                  radius="xl"
+                  variant="white"
+                  color="dark"
+                >
                   {t.contact.phoneButton}
                 </Button>
               </Group>
@@ -87,7 +108,9 @@ export function ContactSection({ t }: ContactSectionProps) {
                           </Text>
                         </Box>
                       </Group>
-                      {index !== t.contact.items.length - 1 ? <Divider color="rgba(255,255,255,0.18)" mt="md" /> : null}
+                      {index !== t.contact.items.length - 1 ? (
+                        <Divider color="rgba(255,255,255,0.18)" mt="md" />
+                      ) : null}
                     </Box>
                   );
                 })}

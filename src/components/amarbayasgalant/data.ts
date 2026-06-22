@@ -75,6 +75,23 @@ export type DonateOtherWay = {
   text: string;
 };
 
+export type DonateModal = {
+  title: string;
+  selectedAmount: string;
+  customAmountOption: string;
+  customAmount: string;
+  customAmountPlaceholder: string;
+  firstName: string;
+  firstNamePlaceholder: string;
+  lastName: string;
+  lastNamePlaceholder: string;
+  phone: string;
+  phonePlaceholder: string;
+  email: string;
+  emailPlaceholder: string;
+  submit: string;
+};
+
 export type SiteContent = {
   languageLabel: string;
   siteName: string;
@@ -135,6 +152,7 @@ export type SiteContent = {
     amountLabel: string;
     amounts: string[];
     mainButton: string;
+    modal: DonateModal;
     projectBadge: string;
     projectTitle: string;
     projectDescription: string;
@@ -348,6 +366,22 @@ export const content: Record<Language, SiteContent> = {
         "Бусад",
       ],
       mainButton: "Хандивын мэдээлэл лавлах",
+      modal: {
+        title: "Хандивын мэдээлэл",
+        selectedAmount: "Сонгосон дүн:",
+        customAmountOption: "Бусад",
+        customAmount: "Өргөх дүн",
+        customAmountPlaceholder: "Жишээ: ₮30,000",
+        firstName: "Нэр",
+        firstNamePlaceholder: "Нэрээ оруулна уу",
+        lastName: "Овог",
+        lastNamePlaceholder: "Овгоо оруулна уу",
+        phone: "Утасны дугаар",
+        phonePlaceholder: "Жишээ: 99112233",
+        email: "Имэйл",
+        emailPlaceholder: "example@mail.com",
+        submit: "Илгээх",
+      },
       projectBadge: "Төсөл дэмжих",
       projectTitle: "Таны хандив дараах ажилд зориулагдана",
       projectDescription:
@@ -604,6 +638,22 @@ export const content: Record<Language, SiteContent> = {
         "Other",
       ],
       mainButton: "Ask for donation details",
+      modal: {
+        title: "Donation information",
+        selectedAmount: "Selected amount:",
+        customAmountOption: "Other",
+        customAmount: "Donation amount",
+        customAmountPlaceholder: "Example: ₮30,000",
+        firstName: "First name",
+        firstNamePlaceholder: "Enter your first name",
+        lastName: "Last name",
+        lastNamePlaceholder: "Enter your last name",
+        phone: "Phone number",
+        phonePlaceholder: "Example: 99112233",
+        email: "Email",
+        emailPlaceholder: "example@mail.com",
+        submit: "Submit",
+      },
       projectBadge: "Support a project",
       projectTitle: "Your donation can support these needs",
       projectDescription:

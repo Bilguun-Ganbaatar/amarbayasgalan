@@ -14,76 +14,54 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
 import { IconChevronRight, IconPhoto, IconSun } from "@tabler/icons-react";
 import { scrollToSection } from "./AmarbayasgalantPage";
 import type { SiteContent } from "./data";
+import classes from "./Hero.module.css";
 
 type HeroProps = {
-  hero: SiteContent["hero"];
-  facts: SiteContent["facts"];
-  isDark: boolean;
+  t?: SiteContent;
+  hero?: SiteContent["hero"];
+  facts?: SiteContent["facts"];
+  isDark?: boolean;
 };
 
-export function Hero({ hero, facts, isDark }: HeroProps) {
-  const isMobile = useMediaQuery("(max-width: 768px)");
+export function Hero({ t, hero: heroProp, facts: factsProp }: HeroProps) {
+  const hero = t?.hero ?? heroProp;
+  const facts = t?.facts ?? factsProp ?? [];
+
+  if (!hero) return null;
 
   return (
     <Box
       component="section"
       id="home"
-      style={{
-        scrollMarginTop: 96,
-        position: "relative",
-        minHeight: isMobile ? "auto" : 720,
-        display: "flex",
-        alignItems: "center",
-        paddingTop: isMobile ? 56 : 90,
-        paddingBottom: isMobile ? 64 : 90,
-      }}
+      className={classes.hero}
+      style={{ scrollMarginTop: 90 }}
     >
-      <Box
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage:
-            "linear-gradient(90deg, rgba(25,13,7,0.82), rgba(25,13,7,0.5), rgba(25,13,7,0.24)), url('/images/amar/hero.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
+      <Box aria-hidden className={classes.bgImage} />
+      <Box aria-hidden className={classes.overlay} />
+      <Box aria-hidden className={classes.goldGlow} />
+      <Box aria-hidden className={classes.bottomFade} />
 
-      <Box
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(circle at 20% 20%, rgba(226,168,67,0.32), transparent 30%), linear-gradient(180deg, transparent 68%, rgba(15,11,8,0.86))",
-        }}
-      />
-
-      <Container size="lg" style={{ position: "relative", zIndex: 2 }}>
-        <Grid align="center" gutter={isMobile ? 24 : 48}>
+      <Container size="lg" className={classes.content}>
+        <Grid align="center" gutter={{ base: 28, md: 54 }}>
           <Grid.Col span={{ base: 12, md: 7 }}>
-            <Stack gap={isMobile ? "md" : "lg"}>
-              <Group>
+            <Stack gap="lg">
+              <Group className={`${classes.fadeItem} ${classes.delay1}`}>
                 <Badge
-                  size={isMobile ? "md" : "lg"}
+                  size="lg"
                   variant="light"
                   color="orange"
                   leftSection={<IconSun size={14} />}
+                  className={classes.badge}
                 >
                   {hero.badge}
                 </Badge>
               </Group>
-
               <Title
                 order={1}
-                fz={isMobile ? 38 : 74}
-                lh={isMobile ? 1.02 : 0.95}
-                c="white"
-                maw={760}
-                fw={900}
+                className={`${classes.title} ${classes.fadeItem} ${classes.delay2}`}
               >
                 {hero.title}
                 <Text
@@ -96,19 +74,17 @@ export function Hero({ hero, facts, isDark }: HeroProps) {
                   {hero.gradientTitle}
                 </Text>
               </Title>
-
               <Text
-                fz={isMobile ? 16 : 21}
-                c="rgba(255,255,255,0.82)"
-                maw={650}
-                lh={1.65}
+                className={`${classes.description} ${classes.fadeItem} ${classes.delay3}`}
               >
                 {hero.description}
               </Text>
-
-              <Group gap="sm">
+              <Group
+                gap="md"
+                className={`${classes.actions} ${classes.fadeItem} ${classes.delay4}`}
+              >
                 <Button
-                  size={isMobile ? "md" : "lg"}
+                  size="lg"
                   color="orange"
                   radius="xl"
                   rightSection={<IconChevronRight size={18} />}
@@ -118,7 +94,7 @@ export function Hero({ hero, facts, isDark }: HeroProps) {
                 </Button>
 
                 <Button
-                  size={isMobile ? "md" : "lg"}
+                  size="lg"
                   variant="white"
                   color="dark"
                   radius="xl"
@@ -131,47 +107,41 @@ export function Hero({ hero, facts, isDark }: HeroProps) {
             </Stack>
           </Grid.Col>
 
-          <Grid.Col span={{ base: 12, md: 5 }}>
-            <Paper
-              p={isMobile ? "md" : "lg"}
-              radius="xl"
-              style={{
-                background: "rgba(255,255,255,0.12)",
-                border: "1px solid rgba(255,255,255,0.22)",
-                backdropFilter: "blur(16px)",
-              }}
-            >
-              <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm">
-                {facts.map((fact) => {
-                  const Icon = fact.icon;
+          {facts.length > 0 && (
+            <Grid.Col span={{ base: 12, md: 5 }}>
+              <Paper className={classes.factsPanel} p="lg" radius="xl">
+                <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="md">
+                  {facts.map((fact, index) => {
+                    const Icon = fact.icon;
 
-                  return (
-                    <Paper
-                      key={fact.label}
-                      p="md"
-                      radius="lg"
-                      style={{
-                        background: "rgba(255,255,255,0.12)",
-                        border: "1px solid rgba(255,255,255,0.12)",
-                      }}
-                    >
-                      <ThemeIcon color="orange" variant="light" radius="xl">
-                        <Icon size={20} />
-                      </ThemeIcon>
+                    return (
+                      <Paper
+                        key={fact.label}
+                        className={classes.factCard}
+                        p="md"
+                        radius="lg"
+                        style={{
+                          animationDelay: `${900 + index * 120}ms`,
+                        }}
+                      >
+                        <ThemeIcon color="orange" variant="light" radius="xl">
+                          <Icon size={20} />
+                        </ThemeIcon>
 
-                      <Text mt="sm" fz={12} c="rgba(255,255,255,0.65)">
-                        {fact.label}
-                      </Text>
+                        <Text mt="sm" fz={12} c="rgba(255,255,255,0.68)">
+                          {fact.label}
+                        </Text>
 
-                      <Text fw={800} c="white" lh={1.25} fz={15}>
-                        {fact.value}
-                      </Text>
-                    </Paper>
-                  );
-                })}
-              </SimpleGrid>
-            </Paper>
-          </Grid.Col>
+                        <Text fw={800} c="white" lh={1.2}>
+                          {fact.value}
+                        </Text>
+                      </Paper>
+                    );
+                  })}
+                </SimpleGrid>
+              </Paper>
+            </Grid.Col>
+          )}
         </Grid>
       </Container>
     </Box>

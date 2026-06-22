@@ -14,7 +14,7 @@ import {
   Text,
   useMantineColorScheme,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowUpRight,
   IconBrandFacebook,
@@ -22,7 +22,7 @@ import {
   IconMoon,
   IconSun,
 } from "@tabler/icons-react";
-import type { Dispatch, SetStateAction } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import type { AmarPalette } from "./AmarbayasgalantPage";
 import { scrollToSection } from "./AmarbayasgalantPage";
 import type { Language, SiteContent } from "./data";
@@ -38,6 +38,14 @@ type HeaderProps = {
 export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
   const [opened, { close, toggle }] = useDisclosure(false);
   const { setColorScheme } = useMantineColorScheme();
+
+  const isDesktop = useMediaQuery("(min-width: 992px)");
+
+  useEffect(() => {
+    if (isDesktop && opened) {
+      close();
+    }
+  }, [isDesktop, opened, close]);
 
   const handleScroll = (id: string) => {
     scrollToSection(id);
@@ -68,6 +76,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
       >
         <Container fluid px={{ base: "md", md: 28 }}>
           <Group h={76} justify="space-between" wrap="nowrap" gap="sm">
+            {/* Logo */}
             <Group
               gap="sm"
               wrap="nowrap"
@@ -124,6 +133,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
               </Box>
             </Group>
 
+            {/* Desktop nav */}
             <Box
               component="nav"
               visibleFrom="lg"
@@ -173,6 +183,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
               ))}
             </Box>
 
+            {/* Right actions */}
             <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
               <SegmentedControl
                 size="xs"
@@ -226,7 +237,7 @@ export function Header({ t, lang, setLang, isDark, palette }: HeaderProps) {
       </Box>
 
       <Drawer
-        opened={opened}
+        opened={opened && !isDesktop}
         onClose={close}
         position="right"
         title={t.drawerTitle}

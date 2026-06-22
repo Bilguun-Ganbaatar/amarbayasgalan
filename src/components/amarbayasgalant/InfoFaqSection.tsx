@@ -1,6 +1,15 @@
 "use client";
 
-import { Accordion, Box, Container, Grid, Paper, SimpleGrid, Text, ThemeIcon } from "@mantine/core";
+import {
+  Accordion,
+  Box,
+  Container,
+  Grid,
+  Paper,
+  SimpleGrid,
+  Text,
+  ThemeIcon,
+} from "@mantine/core";
 import type { AmarPalette } from "./AmarbayasgalantPage";
 import type { SiteContent } from "./data";
 import { SectionHeader } from "./SectionHeader";
@@ -23,24 +32,6 @@ export function InfoFaqSection({ palette, t }: InfoFaqSectionProps) {
               palette={palette}
               description={t.infoFaq.description}
             />
-
-            <SimpleGrid cols={{ base: 1, sm: 3, md: 1 }} spacing="md">
-              {t.infoFaq.infoItems.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Paper key={item.title} p="lg" radius="xl" withBorder style={{ background: palette.card, borderColor: palette.border }}>
-                    <ThemeIcon color="orange" variant="light" radius="xl" mb="sm">
-                      <Icon size={20} />
-                    </ThemeIcon>
-                    <Text fw={900}>{item.title}</Text>
-                    <Text c={palette.muted} fz="sm" mt={4} lh={1.6}>
-                      {item.text}
-                    </Text>
-                  </Paper>
-                );
-              })}
-            </SimpleGrid>
           </Grid.Col>
 
           <Grid.Col span={{ base: 12, md: 7 }}>
@@ -71,6 +62,40 @@ export function InfoFaqSection({ palette, t }: InfoFaqSectionProps) {
             </Accordion>
           </Grid.Col>
         </Grid>
+
+        <SimpleGrid
+          cols={{ base: 1, sm: 2, md: 3 }}
+          spacing="md"
+          mt={{ base: 32, md: 48 }}
+        >
+          {t.infoFaq.infoItems.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Paper
+                key={item.title}
+                p="lg"
+                radius="xl"
+                withBorder
+                style={{
+                  background: palette.card,
+                  borderColor: palette.border,
+                  height: "100%",
+                }}
+              >
+                <ThemeIcon color="orange" variant="light" radius="xl" mb="sm">
+                  <Icon size={20} />
+                </ThemeIcon>
+
+                <Text fw={900}>{item.title}</Text>
+
+                <Text c={palette.muted} fz="sm" mt={4} lh={1.6}>
+                  {item.text}
+                </Text>
+              </Paper>
+            );
+          })}
+        </SimpleGrid>
       </Container>
     </Box>
   );

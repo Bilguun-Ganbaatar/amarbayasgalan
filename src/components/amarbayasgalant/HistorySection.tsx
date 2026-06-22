@@ -1,6 +1,17 @@
 "use client";
 
-import { Box, Button, Container, Grid, Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import {
+  Box,
+  Button,
+  Container,
+  Grid,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  ThemeIcon,
+  Title,
+} from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import type { AmarPalette } from "./AmarbayasgalantPage";
@@ -16,7 +27,12 @@ export function HistorySection({ palette, t }: HistorySectionProps) {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
   return (
-    <Box component="section" id="history" py={90} style={{ scrollMarginTop: 90, background: palette.section }}>
+    <Box
+      component="section"
+      id="history"
+      py={90}
+      style={{ scrollMarginTop: 90, background: palette.section }}
+    >
       <Container size="lg">
         <Grid gutter={50}>
           <Grid.Col span={{ base: 12, md: 5 }}>
@@ -50,10 +66,18 @@ export function HistorySection({ palette, t }: HistorySectionProps) {
                   p={isMobile ? "md" : "lg"}
                   radius="xl"
                   withBorder
-                  style={{ background: palette.card, borderColor: palette.border }}
+                  style={{
+                    background: palette.card,
+                    borderColor: palette.border,
+                  }}
                 >
-                  <Group align="flex-start" wrap="nowrap">
-                    <ThemeIcon size={56} radius="xl" color="orange" variant="light">
+                  <Group align="center" wrap="nowrap">
+                    <ThemeIcon
+                      size={56}
+                      radius="xl"
+                      color="orange"
+                      variant="light"
+                    >
                       <Text fw={900}>{item.year}</Text>
                     </ThemeIcon>
 

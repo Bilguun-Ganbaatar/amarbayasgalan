@@ -30,8 +30,9 @@ export function HistorySection({ palette, t }: HistorySectionProps) {
     <Box
       component="section"
       id="history"
-      py={90}
-      style={{ scrollMarginTop: 90, background: palette.section }}
+      pt={{ base: 56, md: 72 }}
+      pb={{ base: 56, md: 90 }}
+      style={{ scrollMarginTop: 90 }}
     >
       <Container size="lg">
         <Grid gutter={50}>

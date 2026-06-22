@@ -170,11 +170,18 @@ export function DonateSection({ donate, isDark, palette }: DonateSectionProps) {
                 <Button
                   component="a"
                   href="#contact"
-                  size="lg"
+                  size="md"
                   radius="xl"
                   color="orange"
                   rightSection={<IconChevronRight size={18} />}
                   fullWidth
+                  fz={{ base: 12, sm: 14, md: 16 }}
+                  styles={{
+                    root: {
+                      height: 52,
+                      fontWeight: 900,
+                    },
+                  }}
                 >
                   {donate.mainButton}
                 </Button>
@@ -183,7 +190,6 @@ export function DonateSection({ donate, isDark, palette }: DonateSectionProps) {
           </Grid.Col>
         </Grid>
 
-        {/* Projects */}
         <Box mt={{ base: 56, md: 70 }}>
           <Stack align="center" ta="center" mb={36}>
             <Badge color="orange" variant="light">
@@ -252,7 +258,6 @@ export function DonateSection({ donate, isDark, palette }: DonateSectionProps) {
           </SimpleGrid>
         </Box>
 
-        {/* Other ways */}
         <Paper
           mt={{ base: 56, md: 70 }}
           p={{ base: "lg", md: "xl" }}
